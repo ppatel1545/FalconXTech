@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress Reports | Falcon Coaching Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Progress Reports</h1>
+          <p>Admin module</p>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Student Portal</p>
+        <div class="submenu">
+          <a href="/student-register.html">Register Student</a>
+          <a href="/student-login.html">Login Student</a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Admin Module</p>
+        <nav class="nav">
+          <a href="/index.html">Dashboard</a>
+          <a href="/students.html">Students</a>
+          <a href="/attendance.html">Attendance</a>
+          <a class="active" href="/reports.html">Progress Reports</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <section class="panel section">
+        <h3>Add Progress Report</h3>
+        <form id="reportForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="reportStudentId">Student</label>
+              <select id="reportStudentId" required></select>
+            </div>
+            <div class="field">
+              <label for="reportSubject">Subject</label>
+              <input id="reportSubject" type="text" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="reportMarks">Marks</label>
+              <input id="reportMarks" type="number" min="0" max="100" required />
+            </div>
+            <div class="field">
+              <label for="reportExamDate">Exam Date</label>
+              <input id="reportExamDate" type="date" required />
+            </div>
+            <div class="field full-width">
+              <label for="reportRemarks">Remarks</label>
+              <textarea id="reportRemarks" maxlength="500"></textarea>
+            </div>
+          </div>
+          <div class="toolbar" style="margin-top:16px;">
+            <button type="submit">Save Report</button>
+          </div>
+        </form>
+        <div id="reportMessage" class="message"></div>
+      </section>
+
+      <section class="panel section">
+        <h3>Reports List</h3>
+        <div class="toolbar">
+          <div class="field" style="min-width:240px;">
+            <label for="reportStudentFilter">Filter by Student</label>
+            <select id="reportStudentFilter">
+              <option value="">All Students</option>
+            </select>
+          </div>
+        </div>
+        <div id="reportFilterMessage" class="message"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Student ID</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Remarks</th>
+                <th>Exam Date</th>
+                <th>Updated</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody">
+              <tr><td colspan="8">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

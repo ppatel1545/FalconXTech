@@ -1,0 +1,40 @@
+# Maven / build output
+target/
+*.class
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Local environment files
+.env
+.env.*
+application-local.yml
+application-dev.yml
+
+# Spring / temp files
+spring.log
+tmp/
+temp/
+
+# Test / coverage output
+surefire-reports/
+build/
+out/
+
+# Database / local runtime
+*.mv.db
+*.h2.db
+

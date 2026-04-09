@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Register | Falcon Coaching Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Student Portal</h1>
+          <p>Register and login</p>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Student Portal</p>
+        <div class="submenu">
+          <a class="active" href="/student-register.html">Register Student</a>
+          <a href="/student-login.html">Login Student</a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Admin Module</p>
+        <nav class="nav">
+          <a href="/index.html">Dashboard</a>
+          <a href="/students.html">Students</a>
+          <a href="/attendance.html">Attendance</a>
+          <a href="/reports.html">Progress Reports</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <section class="panel section">
+        <h3>Register Student</h3>
+        <p class="section-intro">This form creates a student record plus login credentials for portal access.</p>
+        <form id="studentRegisterForm">
+          <div class="form-grid">
+            <div class="field full-width">
+              <label for="srFullName">Full Name</label>
+              <input id="srFullName" type="text" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="srUserId">User ID</label>
+              <input id="srUserId" type="text" maxlength="60" required />
+            </div>
+            <div class="field">
+              <label for="srPassword">Password</label>
+              <input id="srPassword" type="password" minlength="6" required />
+            </div>
+            <div class="field">
+              <label for="srDateOfBirth">Date of Birth</label>
+              <input id="srDateOfBirth" type="date" required />
+            </div>
+            <div class="field">
+              <label for="srGender">Gender</label>
+              <input id="srGender" type="text" required />
+            </div>
+            <div class="field">
+              <label for="srContactNumber">Contact Number</label>
+              <input id="srContactNumber" type="text" maxlength="15" required />
+            </div>
+            <div class="field">
+              <label for="srParentContactNumber">Parent Contact Number</label>
+              <input id="srParentContactNumber" type="text" maxlength="15" />
+            </div>
+            <div class="field full-width">
+              <label for="srAddress">Address</label>
+              <textarea id="srAddress" required></textarea>
+            </div>
+            <div class="field">
+              <label for="srEnrollmentStatus">Enrollment Status</label>
+              <select id="srEnrollmentStatus" required>
+                <option value="VISITED">VISITED</option>
+                <option value="ENROLLED">ENROLLED</option>
+                <option value="NOT_ENROLLED">NOT_ENROLLED</option>
+              </select>
+            </div>
+          </div>
+          <div class="toolbar" style="margin-top:16px;">
+            <button type="submit">Register Student</button>
+            <a class="button secondary" href="/student-login.html">Go to Login</a>
+          </div>
+        </form>
+        <div id="studentRegisterMessage" class="message"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/student-register.js"></script>
+</body>
+</html>

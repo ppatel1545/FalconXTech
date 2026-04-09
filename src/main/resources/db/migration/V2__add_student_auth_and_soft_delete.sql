@@ -1,0 +1,9 @@
+ALTER TABLE students
+    ADD COLUMN user_id VARCHAR(60) NOT NULL,
+    ADD COLUMN password_hash VARCHAR(100) NOT NULL,
+    ADD COLUMN account_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    ADD COLUMN deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN deleted_at TIMESTAMP(6) NULL;
+
+ALTER TABLE students
+    ADD CONSTRAINT uk_students_user_id UNIQUE (user_id);

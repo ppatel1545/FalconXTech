@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login | Falcon Coaching Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Student Portal</h1>
+          <p>Register and login</p>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Student Portal</p>
+        <div class="submenu">
+          <a href="/student-register.html">Register Student</a>
+          <a class="active" href="/student-login.html">Login Student</a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Admin Module</p>
+        <nav class="nav">
+          <a href="/index.html">Dashboard</a>
+          <a href="/students.html">Students</a>
+          <a href="/attendance.html">Attendance</a>
+          <a href="/reports.html">Progress Reports</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <section class="panel section">
+        <h3>Student Login</h3>
+        <p class="section-intro">Log in using the user ID and password created during registration.</p>
+        <form id="studentLoginForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="slUserId">User ID</label>
+              <input id="slUserId" type="text" required />
+            </div>
+            <div class="field">
+              <label for="slPassword">Password</label>
+              <input id="slPassword" type="password" required />
+            </div>
+          </div>
+          <div class="toolbar" style="margin-top:16px;">
+            <button type="submit">Login Student</button>
+            <a class="button secondary" href="/student-register.html">Go to Register</a>
+          </div>
+        </form>
+        <div id="studentLoginMessage" class="message"></div>
+      </section>
+
+      <section class="panel section">
+        <h3>Student Profile</h3>
+        <p class="section-intro">When login succeeds, only this student's own record is shown here.</p>
+        <div id="studentPortalCard" class="stat-card">
+          <strong>Not logged in</strong>
+          <span>Enter contact number and date of birth to view the student portal demo.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/student-login.js"></script>
+</body>
+</html>

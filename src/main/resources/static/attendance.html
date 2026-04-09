@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance | Falcon Coaching Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Attendance</h1>
+          <p>Admin module</p>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Student Portal</p>
+        <div class="submenu">
+          <a href="/student-register.html">Register Student</a>
+          <a href="/student-login.html">Login Student</a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Admin Module</p>
+        <nav class="nav">
+          <a href="/index.html">Dashboard</a>
+          <a href="/students.html">Students</a>
+          <a class="active" href="/attendance.html">Attendance</a>
+          <a href="/reports.html">Progress Reports</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <section class="panel section">
+        <h3>Mark Attendance</h3>
+        <p class="section-intro">Attendance is keyed by student and date, so saving the same date again will update the record.</p>
+        <form id="attendanceForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="attendanceStudentId">Student</label>
+              <select id="attendanceStudentId" required></select>
+            </div>
+            <div class="field">
+              <label for="attendanceMarkDate">Date</label>
+              <input id="attendanceMarkDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="attendanceStatus">Status</label>
+              <select id="attendanceStatus" required>
+                <option value="PRESENT">PRESENT</option>
+                <option value="ABSENT">ABSENT</option>
+              </select>
+            </div>
+          </div>
+          <div class="toolbar" style="margin-top:16px;">
+            <button type="submit">Save Attendance</button>
+          </div>
+        </form>
+        <div id="attendanceMessage" class="message"></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel section">
+          <h3>View by Date</h3>
+          <div class="toolbar">
+            <div class="field" style="min-width:220px;">
+              <label for="attendanceDate">Date</label>
+              <input id="attendanceDate" type="date" />
+            </div>
+            <button type="button" id="loadAttendanceByDate">Load Attendance</button>
+          </div>
+          <div id="attendanceByDateMessage" class="message"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceByDateBody">
+                <tr><td colspan="6">Choose a date to load attendance.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel section">
+          <h3>View by Student</h3>
+          <div class="toolbar">
+            <div class="field" style="min-width:220px;">
+              <label for="attendanceFilterStudentId">Student</label>
+              <select id="attendanceFilterStudentId"></select>
+            </div>
+            <button type="button" id="loadAttendanceByStudent">Load Student Attendance</button>
+          </div>
+          <div id="attendanceByStudentMessage" class="message"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceByStudentBody">
+                <tr><td colspan="6">Choose a student to load attendance.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/attendance.js"></script>
+</body>
+</html>

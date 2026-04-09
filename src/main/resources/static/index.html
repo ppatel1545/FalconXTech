@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Falcon Coaching Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Falcon Coaching Management System</h1>
+          <p>Admin dashboard and student portal</p>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Student Portal</p>
+        <div class="submenu">
+          <a href="/student-register.html">Register Student</a>
+          <a href="/student-login.html">Login Student</a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Admin Module</p>
+        <nav class="nav">
+          <a class="active" href="/index.html">Dashboard</a>
+          <a href="/students.html">Students</a>
+          <a href="/attendance.html">Attendance</a>
+          <a href="/reports.html">Progress Reports</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <section class="hero">
+        <div class="panel hero-main">
+          <h2>Manage your coaching institute with a fast, clean workflow.</h2>
+          <p>
+            Falcon Coaching Management System gives admins one place to maintain student profiles,
+            record attendance, and track exam progress without any front-end framework overhead.
+          </p>
+          <div class="toolbar" style="margin-top:20px;">
+            <a class="button" href="/students.html">Open Student Module</a>
+            <a class="button secondary" href="/attendance.html">Mark Attendance</a>
+            <a class="button secondary" href="/reports.html">View Reports</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>Layered</strong>
+            <span>Controller, service, repository, and entity separation is already in place.</span>
+          </div>
+          <div class="stat-card">
+            <strong>REST-first</strong>
+            <span>All pages talk to JSON APIs through Fetch, which keeps future security easy to add.</span>
+          </div>
+          <div class="stat-card">
+            <strong>MySQL ready</strong>
+            <span>Schema is handled through the backend startup flow for a simple local setup.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cards">
+        <div class="card">
+          <h3>Students</h3>
+          <p>Add, update, delete, and filter visited or enrolled students from one clean page.</p>
+          <a class="button" href="/students.html">Open Students</a>
+        </div>
+        <div class="card">
+          <h3>Attendance</h3>
+          <p>Mark present or absent, then view attendance by date or by student.</p>
+          <a class="button" href="/attendance.html">Open Attendance</a>
+        </div>
+        <div class="card">
+          <h3>Reports</h3>
+          <p>Create progress reports and review them for the full institute or a single student.</p>
+          <a class="button" href="/reports.html">Open Reports</a>
+        </div>
+      </section>
+
+      <div class="footer-note">Falcon Coaching Management System is structured to make a JWT-based security layer easy to introduce later.</div>
+    </main>
+  </div>
+</body>
+</html>

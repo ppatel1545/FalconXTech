@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students | Falcon Coaching Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Students</h1>
+          <p>Admin record management</p>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Student Portal</p>
+        <div class="submenu">
+          <a class="active" href="/student-register.html">Register Student</a>
+          <a href="/student-login.html">Login Student</a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Admin Module</p>
+        <nav class="nav">
+          <a href="/index.html">Dashboard</a>
+          <a class="active" href="/students.html">Students</a>
+          <a href="/attendance.html">Attendance</a>
+          <a href="/reports.html">Progress Reports</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div class="grid-2">
+        <section class="panel section">
+          <h3 id="studentFormTitle">Add Student</h3>
+          <p class="section-intro">Create or update student details. Credentials are created here for student login.</p>
+          <form id="studentForm">
+            <input type="hidden" id="studentId" />
+            <div class="form-grid">
+              <div class="field full-width">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" type="text" maxlength="120" required />
+              </div>
+              <div class="field">
+                <label for="userId">User ID</label>
+                <input id="userId" type="text" maxlength="60" required />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" minlength="6" placeholder="Leave blank on edit" />
+              </div>
+              <div class="field">
+                <label for="dateOfBirth">Date of Birth</label>
+                <input id="dateOfBirth" type="date" required />
+              </div>
+              <div class="field">
+                <label for="gender">Gender</label>
+                <input id="gender" type="text" placeholder="Male / Female / Other" required />
+              </div>
+              <div class="field">
+                <label for="contactNumber">Contact Number</label>
+                <input id="contactNumber" type="text" maxlength="15" required />
+              </div>
+              <div class="field">
+                <label for="parentContactNumber">Parent Contact Number</label>
+                <input id="parentContactNumber" type="text" maxlength="15" />
+              </div>
+              <div class="field full-width">
+                <label for="address">Address</label>
+                <textarea id="address" required></textarea>
+              </div>
+              <div class="field">
+                <label for="enrollmentStatus">Enrollment Status</label>
+                <select id="enrollmentStatus" required>
+                  <option value="VISITED">VISITED</option>
+                  <option value="ENROLLED">ENROLLED</option>
+                  <option value="NOT_ENROLLED">NOT_ENROLLED</option>
+                </select>
+              </div>
+            </div>
+            <div class="toolbar" style="margin-top:16px;">
+              <button type="submit">Save Student</button>
+              <button type="button" id="resetStudentForm" class="secondary">Clear</button>
+            </div>
+          </form>
+          <div id="studentMessage" class="message"></div>
+        </section>
+
+        <section class="panel section">
+          <h3>Student List</h3>
+          <p class="section-intro">Search, page through records, edit details, or disable login access.</p>
+          <div class="toolbar" style="margin-bottom:12px;">
+            <div class="field" style="min-width:220px;">
+              <label for="studentSearch">Search</label>
+              <input id="studentSearch" type="text" placeholder="Search by name, user ID, contact" />
+            </div>
+            <div class="field" style="min-width:120px;">
+              <label for="pageSize">Page Size</label>
+              <select id="pageSize">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+            <button type="button" id="searchStudents" class="secondary">Search</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>User ID</th>
+                  <th>Name</th>
+                  <th>DOB</th>
+                  <th>Gender</th>
+                  <th>Contact</th>
+                  <th>Parent Contact</th>
+                  <th>Address</th>
+                  <th>Status</th>
+                  <th>Account</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr><td colspan="10">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="toolbar" style="margin-top:16px; justify-content:space-between;">
+            <button type="button" id="prevPage" class="secondary">Previous</button>
+            <div id="studentPageInfo" class="section-intro">Page 1</div>
+            <button type="button" id="nextPage" class="secondary">Next</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/students.js"></script>
+</body>
+</html>
